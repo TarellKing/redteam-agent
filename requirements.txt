@@ -1,0 +1,8 @@
+# Core agent SDK (OpenAI-compatible provider pulls in the openai client -> OpenRouter)
+strands-agents[openai]>=0.1.0
+strands-agents-tools>=0.1.0
+
+# Config / UX
+pyyaml>=6.0
+python-dotenv>=1.0.1
+rich>=13.7.0

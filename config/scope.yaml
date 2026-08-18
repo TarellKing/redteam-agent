@@ -1,0 +1,30 @@
+# =====================================================================
+# Engagement scope / authorization allowlist
+# =====================================================================
+# The agent's tools refuse to touch any target NOT matched here while
+# REDTEAM_ENFORCE_SCOPE=true. This keeps the agent pointed only at
+# infrastructure you are authorized to test.
+#
+# Match types supported:
+#   - Exact IPv4/IPv6 address        e.g. 10.0.0.5
+#   - CIDR range                     e.g. 10.0.0.0/24  or  2001:db8::/48
+#   - Exact hostname                 e.g. app.lab.example.com
+#   - Domain wildcard                e.g. *.lab.example.com  (matches subdomains)
+#
+# URLs (http://host:port/path) are reduced to their host before matching.
+# =====================================================================
+
+# Human-readable label for reports
+engagement: "example-lab"
+
+# Authorized targets — EDIT THIS before you run anything real.
+allow:
+  - 10.0.0.0/24
+  - 192.168.56.0/24
+  - "*.lab.example.com"
+
+# Optional hard exclusions (win over `allow`). Useful for carve-outs like a
+# jump host or a shared service you must not touch.
+deny:
+  - 10.0.0.1          # gateway
+  # - shared-db.lab.example.com

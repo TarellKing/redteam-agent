@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redteam-agent"
+version = "0.1.0"
+description = "Strands-powered red-team agent for authorized security testing of your own infrastructure."
+requires-python = ">=3.11"
+dependencies = [
+    "strands-agents[openai]>=0.1.0",
+    "strands-agents-tools>=0.1.0",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0.1",
+    "rich>=13.7.0",
+]
+
+[project.scripts]
+redteam = "redteam_agent.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,9 @@
+.git
+.gitignore
+.env
+engagements/
+**/__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+README.md

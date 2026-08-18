@@ -1,0 +1,21 @@
+services:
+  redteam-agent:
+    build: .
+    image: redteam-agent:latest
+    container_name: redteam-agent
+    # Interactive REPL needs a TTY + stdin
+    stdin_open: true
+    tty: true
+    env_file:
+      - .env
+    volumes:
+      # Persist engagement logs, transcripts, and findings on the host
+      - ./engagements:/engagements
+      # Live-mount config so you can edit scope.yaml without rebuilding
+      - ./config:/opt/redteam-agent/config:ro
+      # Optional: mount SecLists if you have it locally
+      # - /path/to/SecLists:/usr/share/seclists:ro
+    # Bridge networking by default. For direct L2 access to a lab segment, you can
+    # switch to host networking on Linux (does NOT work the same on Docker Desktop/Mac):
+    # network_mode: host
+    command: ["cli"]
