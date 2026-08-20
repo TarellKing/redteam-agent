@@ -7,18 +7,23 @@ from .runner import run
 
 
 @tool
-def nmap_scan(target: str, options: str = "-sV -T4 --top-ports 1000") -> str:
+def nmap_scan(target: str, options: str = "-sV -T4 --top-ports 20") -> str:
     """Run an nmap scan against an authorized target.
 
-    Use this for host discovery, port scanning, and service/version detection.
+    Start LIGHT. The default is a fast service scan of the ~top 20 ports, which
+    catches most common services (http, ssh, ftp, smb, rdp, db, etc.) for a
+    fraction of the time and tokens of a full scan. Only escalate when the
+    light pass is thin or your objective needs a service you haven't found yet.
     The target is validated against the engagement scope before running.
 
     Args:
         target: Host, IP, or CIDR to scan (must be in scope).
-        options: nmap flags. Defaults to a fast top-1000 service scan
-            ("-sV -T4 --top-ports 1000"). Examples:
-            "-sV -sC -p-" full port + default-script scan,
-            "-sU --top-ports 50" top UDP ports,
+        options: nmap flags. Default "-sV -T4 --top-ports 20" (fast first pass).
+            Escalate only as needed:
+            "-sV -T4 --top-ports 100" wider common ports,
+            "-sV -sC -p-" full 65535-port + default-script scan (slow — use
+                when you have a foothold hypothesis, not by reflex),
+            "-sU --top-ports 20" top UDP ports,
             "-A" aggressive OS/service/traceroute.
     """
     argv = ["nmap", *options.split(), target]

@@ -9,6 +9,14 @@ from .web import (
 )
 from .shell import run_shell
 from .notes import list_findings, record_finding
+from .c2 import (
+    c2_beacons,
+    c2_exfil_test,
+    c2_generate_beacon,
+    c2_start_listener,
+    c2_stop_listener,
+    c2_task_beacon,
+)
 
 ALL_TOOLS = [
     # recon
@@ -24,6 +32,13 @@ ALL_TOOLS = [
     sqlmap_test,
     # general
     run_shell,
+    # c2 / comms / exfil (authorized post-exploitation)
+    c2_start_listener,
+    c2_generate_beacon,
+    c2_beacons,
+    c2_task_beacon,
+    c2_exfil_test,
+    c2_stop_listener,
     # reporting
     record_finding,
     list_findings,

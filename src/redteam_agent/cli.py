@@ -111,16 +111,14 @@ def run_repl() -> int:
             continue
 
         session.log_transcript("Operator", user)
-        console.print()
         try:
             result = agent(user)  # streams tool/model activity to stdout
         except KeyboardInterrupt:
-            console.print("\n[yellow]interrupted[/yellow]")
+            console.print("[yellow]interrupted[/yellow]")
             continue
         except Exception as e:
             console.print(f"[bold red]Agent error:[/bold red] {e}")
             continue
-        console.print()
         session.log_transcript("Agent", str(result))
 
     # unreachable

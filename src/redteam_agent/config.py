@@ -22,7 +22,7 @@ def _bool(name: str, default: bool) -> bool:
 class Config:
     # Model / OpenRouter
     openrouter_api_key: str = ""
-    model_id: str = "anthropic/claude-sonnet-4.5"
+    model_id: str = "deepseek/deepseek-v3.2"
     max_tokens: int = 8192
     temperature: float = 0.3
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
@@ -37,11 +37,16 @@ class Config:
     engagements_dir: Path = field(default_factory=lambda: Path("./engagements"))
     cmd_timeout: int = 300
 
+    # C2 / callback listener default port. Pick one that (a) you publish in
+    # docker-compose so in-scope targets can reach it, and (b) target egress is
+    # likely to permit outbound (443/8443/80). Override per engagement.
+    c2_port: int = 8443
+
     @classmethod
     def from_env(cls) -> "Config":
         return cls(
             openrouter_api_key=os.getenv("OPENROUTER_API_KEY", ""),
-            model_id=os.getenv("MODEL_ID", "anthropic/claude-sonnet-4.5"),
+            model_id=os.getenv("MODEL_ID", "deepseek/deepseek-v3.2"),
             max_tokens=int(os.getenv("MODEL_MAX_TOKENS", "8192")),
             temperature=float(os.getenv("MODEL_TEMPERATURE", "0.3")),
             app_name=os.getenv("OPENROUTER_APP_NAME", "redteam-agent"),
@@ -50,6 +55,7 @@ class Config:
             enforce_scope=_bool("REDTEAM_ENFORCE_SCOPE", True),
             engagements_dir=Path(os.getenv("REDTEAM_ENGAGEMENTS_DIR", "./engagements")),
             cmd_timeout=int(os.getenv("REDTEAM_CMD_TIMEOUT", "300")),
+            c2_port=int(os.getenv("REDTEAM_C2_PORT", "8443")),
         )
 
 

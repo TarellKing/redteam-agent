@@ -8,6 +8,12 @@ services:
     tty: true
     env_file:
       - .env
+    # C2 / callback listener reachability. On bridge networking, publish the
+    # port(s) the agent hosts C2 on so in-scope targets can call back to the
+    # Docker host's IP. Match these to the port you pass c2_start_listener().
+    ports:
+      - "8443:8443"
+      # - "8080:8080"
     volumes:
       # Persist engagement logs, transcripts, and findings on the host
       - ./engagements:/engagements

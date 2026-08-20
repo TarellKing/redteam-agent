@@ -22,6 +22,7 @@ allow:
   - 10.0.0.0/24
   - 192.168.56.0/24
   - "*.lab.example.com"
+  - 100.53.62.25/24
 
 # Optional hard exclusions (win over `allow`). Useful for carve-outs like a
 # jump host or a shared service you must not touch.
