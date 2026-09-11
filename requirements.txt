@@ -6,3 +6,6 @@ strands-agents-tools>=0.1.0
 pyyaml>=6.0
 python-dotenv>=1.0.1
 rich>=13.7.0
+
+# Reconnaissance & Threat Intelligence
+shodan>=1.30.0

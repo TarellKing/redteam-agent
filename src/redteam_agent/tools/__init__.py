@@ -1,5 +1,14 @@
 """Tool registry exposed to the Strands agent."""
 from .recon import dns_lookup, nmap_scan, ping_host, whois_lookup
+from .shodan import (
+    shodan_api_info,
+    shodan_host_info,
+    shodan_search,
+    shodan_search_by_org,
+    shodan_search_by_port,
+    shodan_search_by_tech,
+    shodan_search_vuln,
+)
 from .web import (
     gobuster_dir,
     http_request,
@@ -24,6 +33,14 @@ ALL_TOOLS = [
     dns_lookup,
     whois_lookup,
     ping_host,
+    # threat intelligence / target discovery
+    shodan_search,
+    shodan_host_info,
+    shodan_search_vuln,
+    shodan_search_by_port,
+    shodan_search_by_org,
+    shodan_search_by_tech,
+    shodan_api_info,
     # web
     http_request,
     whatweb_fingerprint,
