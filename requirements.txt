@@ -9,3 +9,8 @@ rich>=13.7.0
 
 # Reconnaissance & Threat Intelligence
 shodan>=1.30.0
+
+# Evidence capture — headless-browser screenshots of attack steps.
+# The Chromium binary is installed separately via `playwright install chromium`
+# (see Dockerfile).
+playwright>=1.44.0

@@ -36,6 +36,10 @@ WORKDIR /opt/redteam-agent
 COPY requirements.txt ./
 RUN pip3 install --no-cache-dir -r requirements.txt
 
+# Headless Chromium for the screenshot tool (evidence capture). --with-deps
+# pulls the required system libraries so Chromium runs in the container.
+RUN playwright install --with-deps chromium
+
 # Install the agent package
 COPY pyproject.toml ./
 COPY src ./src

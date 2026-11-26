@@ -17,6 +17,7 @@ from .web import (
     whatweb_fingerprint,
 )
 from .shell import run_shell
+from .screenshot import screenshot_page
 from .notes import list_findings, record_finding
 from .c2 import (
     c2_beacons,
@@ -49,6 +50,8 @@ ALL_TOOLS = [
     sqlmap_test,
     # general
     run_shell,
+    # evidence capture
+    screenshot_page,
     # c2 / comms / exfil (authorized post-exploitation)
     c2_start_listener,
     c2_generate_beacon,
