@@ -1,7 +1,9 @@
 # Red-Team Agent
 
-docker compose run --rm redteam-agent          # interactive REPL
-
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
+[![Built on Strands](https://img.shields.io/badge/built%20on-Strands%20Agents-6f42c1.svg)](https://strandsagents.com)
+[![Authorized use only](https://img.shields.io/badge/use-authorized%20testing%20only-red.svg)](#authorized-use--legal)
 
 An AI red-team operator built on the [Strands Agents SDK](https://strandsagents.com),
 packaged as a Kali Linux Docker container. You describe an objective in plain
@@ -9,10 +11,42 @@ language; the agent plans and runs offensive tooling (nmap, gobuster, nikto,
 sqlmap, hydra, and anything else in Kali) against **authorized targets only**,
 and writes up an engagement report.
 
-> ⚠️ **For authorized security testing of infrastructure you own or have
-> explicit written permission to test.** The built-in scope guard refuses
-> out-of-scope targets by default. Keep it that way unless you're in a lab you
-> fully control.
+## Authorized Use / Legal
+
+> ⚠️ **This is offensive security tooling. Use it only against systems you own
+> or have explicit, written permission to test.**
+
+Running reconnaissance, scanning, exploitation, or command-and-control against
+computers, networks, or services without authorization is illegal in most
+jurisdictions and may violate laws such as the U.S. Computer Fraud and Abuse
+Act, the UK Computer Misuse Act, and their equivalents worldwide. Penalties can
+be civil and criminal.
+
+- The built-in **scope guard** (`config/scope.yaml`) refuses out-of-scope
+  targets by default (`REDTEAM_ENFORCE_SCOPE=true`). **Keep it enabled** unless
+  you are in an isolated lab you fully control.
+- You are solely responsible for ensuring you have proper authorization for
+  every target you point this tool at.
+- The authors and contributors provide this software "as is", for lawful,
+  authorized security testing and research only, and **accept no liability** for
+  misuse or for any damage caused by this tool. See [LICENSE](LICENSE) and
+  [SECURITY.md](SECURITY.md).
+
+By using this project you agree to these terms.
+
+## Table of Contents
+
+- [Authorized Use / Legal](#authorized-use--legal)
+- [Architecture](#architecture)
+- [Quick start](#quick-start)
+- [Configuration (`.env`)](#configuration-env)
+- [Scope guard (`config/scope.yaml`)](#scope-guard-configscopeyaml)
+- [Post-exploitation: C2, comms & exfil](#post-exploitation-c2-comms--exfil)
+- [Engagement output](#engagement-output)
+- [Adding tools](#adding-tools)
+- [Networking notes](#networking-notes)
+- [Contributing](#contributing)
+- [License](#license)
 
 ## Architecture
 
@@ -23,11 +57,12 @@ Kali container
 ├── Tools (@tool)
 │     ├── recon:  nmap_scan, dns_lookup, whois_lookup, ping_host
 │     ├── web:    http_request, whatweb_fingerprint, gobuster_dir, nikto_scan, sqlmap_test
+│     ├── evidence: screenshot_page   (headless-Chromium screenshots of attack steps)
 │     ├── c2:     c2_start_listener, c2_generate_beacon, c2_beacons, c2_task_beacon, c2_exfil_test, c2_stop_listener
 │     ├── shell:  run_shell   (escape hatch for any other Kali tool)
 │     └── notes:  record_finding, list_findings
 ├── Scope guard (config/scope.yaml) — every tool validates its target
-└── Session logging (/engagements/<ts>-<name>/) — commands.jsonl, transcript.md, findings.md
+└── Session logging (/engagements/<ts>-<name>/) — commands.jsonl, transcript.md, findings.md, screenshots/
 ```
 
 Model choice is decoupled: everything runs through OpenRouter, so you swap
@@ -158,4 +193,15 @@ Mounted to the host via docker-compose so it persists after the container exits.
   targets over normal outbound networking — that's the usual case here.
 - For L2 access to a local lab segment on a **Linux** host, uncomment
   `network_mode: host` in `docker-compose.yml` (behaves differently on Mac).
-```
+
+## Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) for
+the dev setup and PR workflow, follow the [Code of Conduct](CODE_OF_CONDUCT.md),
+and report vulnerabilities in the project itself per [SECURITY.md](SECURITY.md).
+Contributions must respect the [Authorized Use / Legal](#authorized-use--legal)
+terms.
+
+## License
+
+Released under the [MIT License](LICENSE). © 2026 Tarell.

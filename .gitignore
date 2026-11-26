@@ -1,8 +1,21 @@
+# Secrets & local config
 .env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Engagement output (may contain sensitive findings/captured data)
 engagements/
+
+# Python
 **/__pycache__/
 *.pyc
 *.egg-info/
 .venv/
 build/
 dist/
+.pytest_cache/
+.ruff_cache/
+
+# OS
+.DS_Store
